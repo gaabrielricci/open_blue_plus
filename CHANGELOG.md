@@ -1,4 +1,4 @@
-## Unreleased
+## 1.2.0
 
 * Web: `isSupported` now only tells whether the browser has the Web Bluetooth
   API, as documented. On a computer without a Bluetooth adapter it is now
