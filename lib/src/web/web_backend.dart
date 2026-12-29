@@ -103,7 +103,7 @@ class WebBleBackend implements BleBackend {
   Future<Object?> _invoke(String method, Map<String, dynamic> a) async {
     switch (method) {
       case 'isSupported':
-        return _isSupported();
+        return navigatorBluetooth != null;
       case 'setOptions':
         return false;
       case 'setLogLevel':
@@ -195,26 +195,22 @@ class WebBleBackend implements BleBackend {
 
   // ---- adapter ---------------------------------------------------------------
 
-  /// `getAvailability()` reports whether an adapter is present.
-  Future<bool> _isSupported() async {
-    final bt = navigatorBluetooth;
-    if (bt == null) return false;
-    try {
-      return (await bt.getAvailability().toDart).toDart;
-    } catch (_) {
-      return false;
-    }
-  }
-
+  /// `getAvailability()` may answer false (or fail) although Bluetooth works;
+  /// a live connection proves that the adapter is on.
   Future<String> _adapterState() async {
     final bt = navigatorBluetooth;
     if (bt == null) return 'unavailable';
+    String state;
     try {
-      return (await bt.getAvailability().toDart).toDart ? 'on' : 'off';
+      state = (await bt.getAvailability().toDart).toDart ? 'on' : 'off';
     } catch (_) {
-      return 'unknown';
+      state = 'unknown';
     }
+    return _hasLiveConnection ? 'on' : state;
   }
+
+  bool get _hasLiveConnection => _devices.values
+      .any((d) => d.connected && d.device.gatt?.connected == true);
 
   /// Replaces [e] with `adapter_off` when the failure came from the adapter
   /// being off (checked after the fact so the chooser keeps its user gesture).
@@ -509,6 +505,8 @@ class WebBleBackend implements BleBackend {
       throw const BleException('connect_failed', 'Connection cancelled');
     }
     d.onConnected();
+    // Corrects an earlier `off` (see [_adapterState]); Dart drops repeats.
+    _emit({'type': 'adapterState', 'state': 'on'});
   }
 
   void _disconnect(String id) {

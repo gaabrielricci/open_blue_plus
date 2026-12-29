@@ -147,7 +147,7 @@ Other `startScan` arguments:
 
 | method | args | returns |
 |---|---|---|
-| `isSupported` | – | `bool`: the device has a BLE adapter / API. Must not show a permission prompt (Apple: CoreBluetooth is always present → `true`, except the simulator where the first adapter state decides). |
+| `isSupported` | – | `bool`: the device has a BLE adapter / API. Must not show a permission prompt (Apple: CoreBluetooth is always present → `true`, except the simulator where the first adapter state decides; Web: `navigator.bluetooth` exists, whatever `getAvailability()` says). |
 | `setOptions` | `showPowerAlert: bool`, `restoreState: bool`, `restoreIdentifier: String` | `bool`: `true` if applied. Apple only (creates the `CBCentralManager` with `ShowPowerAlert` / `RestoreIdentifier`); must be called before anything that creates the manager, otherwise it returns `false` and changes nothing. `false` on other platforms. |
 | `setLogLevel` | `level: int` (0 none, 1 error, 2 warning, 3 info, 4 debug, 5 verbose) | `null`. Backend emits `log` events up to that level. Default 0. |
 | `getAdapterState` | – | `String`: `unknown` `unavailable` `unauthorized` `turningOn` `on` `turningOff` `off` |
@@ -236,7 +236,8 @@ All GATT methods (`discoverServices` … `readRssi`, `clearGattCache`,
 | `setOptions` | `false` | applied before first use | `false` | `false` | `false` |
 
 Web only exposes services listed in the scan filter, in `webOptionalServices`
-or in `OpenBluePlusWeb.optionalServices`.
+or in `OpenBluePlusWeb.optionalServices`. The adapter state comes from
+`getAvailability()`, except that it is `on` while a device is connected.
 
 Apple: creating the Bluetooth manager (first `getAdapterState`, `adapterState`
 listener or `requestPermissions`; never `isSupported`) shows the system

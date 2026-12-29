@@ -169,8 +169,14 @@ to `macos/Runner/Info.plist`, and to both `DebugProfile.entitlements` and
 
 ### Web
 
-Chromium browsers (Chrome, Edge, Opera) over HTTPS or localhost. Only
-services listed in `withServices` or `webOptionalServices` are accessible
+Chromium browsers (Chrome, Edge, Opera) over HTTPS or localhost.
+
+Safari has no Web Bluetooth, and neither do Chrome, Edge and Firefox on iPhone
+and iPad: there, `isSupported` is `false`. Build the native iOS app instead.
+Third-party Safari extensions such as [beacio](https://beacio.com) add the API
+for users who install them; this plugin has not been tested with them.
+
+Only services listed in `withServices` or `webOptionalServices` are accessible
 after connecting:
 
 ```dart

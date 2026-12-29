@@ -24,6 +24,11 @@ await BleManager.instance.setLogLevel(BleLogLevel.debug);
   app. Don't restart the scan in a loop.
 * **Web:** `startScan` must run inside a user gesture (button tap) and opens
   the browser's device chooser.
+* **Web, `isSupported` is `false` or `unavailable` error:** the browser has no
+  Web Bluetooth (Safari, Firefox, Chrome on iPhone and iPad) or the page
+  is not served over HTTPS or localhost.
+* **Web, `isSupported` is `true` but the state is `off`:** the browser has the
+  API but reports no usable Bluetooth adapter.
 
 ## Connection fails or drops
 
