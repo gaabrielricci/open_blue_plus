@@ -136,7 +136,8 @@ class BleManager {
   // ---- adapter --------------------------------------------------------------
 
   /// Whether the device has Bluetooth LE hardware (or the browser has the
-  /// Web Bluetooth API). Never shows a permission prompt.
+  /// Web Bluetooth API, even without an adapter: see [adapterState]). Never
+  /// shows a permission prompt.
   Future<bool> get isSupported async =>
       (await BleChannel.invoke<bool>('isSupported')) ?? false;
 

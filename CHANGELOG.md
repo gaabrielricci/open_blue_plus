@@ -1,3 +1,12 @@
+## Unreleased
+
+* Web: `isSupported` now only tells whether the browser has the Web Bluetooth
+  API, as documented. On a computer without a Bluetooth adapter it is now
+  `true`, with the adapter state `off`.
+* Web: the adapter state is `on` while a device is connected, even if the
+  browser's `getAvailability()` says otherwise.
+* Docs: browser support, including Safari.
+
 ## 1.1.0
 
 * Android: Bluetooth Classic printers and other SPP devices. `connect`
